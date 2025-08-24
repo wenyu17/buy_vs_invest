@@ -37,10 +37,10 @@ def simulate_buy_new_vs_invest(current: CurrentHomeParams,
         assessed_values[t]= assessed_values[t-1]* (1 + assessed_growth_m)
 
     # NEW home recurring costs
-    property_tax_annual = assessed_values[1:] * buy.property_tax_rate
+    property_tax_annual = assessed_values[:-1] * buy.property_tax_rate
     property_tax_m = property_tax_annual / 12.0
-    insurance_m = (market_values[1:] * buy.insurance_rate) / 12.0
-    maintenance_m = (market_values[1:] * buy.maintenance_rate) / 12.0
+    insurance_m = (market_values[:-1] * buy.insurance_rate) / 12.0
+    maintenance_m = (market_values[:-1] * buy.maintenance_rate) / 12.0
     hoa_m = np.full(months, buy.hoa_monthly)
 
     # Tax savings on NEW home (simplified)
